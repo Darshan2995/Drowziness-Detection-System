@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --primary-color: #fbc531;
+  --background-dark: rgba(0, 0, 0, 0.6);
+  --card-glass: rgba(255, 255, 255, 0.08);
+  --card-glass-hover: rgba(255, 255, 255, 0.15);
+  --text-light: #ffffff;
+  --text-muted: #cccccc;
+  --shadow-color: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: 
+      linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+     url('/static/images/background.jpg'); /* Change image path as needed */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: hidden; /* 💡 Hides vertical scrollbar too */
+}
+
+header {
+  background: rgba(27, 27, 47, 0.95);
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Main Container */
+.dashboard-container {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 60px 40px;
+  max-width: 1300px;
+  margin: auto;
+  animation: fadeIn 1s ease-in;
+}
+
+/* Card Styling */
+.card {
+  flex: 1 1 22%;
+  min-width: 260px;
+  max-width: 300px;
+  background: var(--card-glass);
+  padding: 36px 20px;
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px var(--shadow-color);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card i {
+  font-size: 50px;
+  margin-bottom: 18px;
+  color: var(--primary-color);
+}
+
+.card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.card p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  background: var(--card-glass-hover);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.logout-btn {
+  background: #ff4b5c;
+  padding: 14px 34px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  box-shadow: 0 6px 15px var(--shadow-color);
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0 auto;
+  text-align: center;
+}
+
+.logout-btn:hover {
+  background: #e43f51;
+}
+
+.logout-btn:hover {
+  background: #e43f51;
+}
+
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+  color: var(--text-muted);
+  backdrop-filter: blur(8px);
+  margin-top: auto;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .card {
+    flex: 1 1 45%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .card {
+    flex: 1 1 90%;
+  }
+
+  .dashboard-container {
+    padding: 40px 20px;
+  }
+
+  .card h3 {
+    font-size: 20px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  .logout-btn {
+    padding: 12px 26px;
+    font-size: 15px;
+  }
+
+  header {
+    font-size: 22px;
+    padding: 22px 16px;
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="svg-background">
+        <svg viewBox="0 0 1440 320" class="road-svg">
+            <rect x="0" y="240" width="1440" height="80" fill="#2c3e50" />
+            <line x1="0" y1="280" x2="1440" y2="280" stroke="#f1c40f" stroke-width="5" stroke-dasharray="50 30">
+                <animate attributeName="stroke-dashoffset" from="0" to="80" dur="1s" repeatCount="indefinite" />
+            </line>
+        </svg>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="top-flash">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+    <div class="form-container">
+        <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+        <form method="POST" action="/login">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+
+        <!-- 🔽 Add this line -->
+        <p><a href="/forgot-password">Forgot Password?</a></p>
+
+        <p>Don't have an account? <a href="/register">Register</a></p>
+    </div>
+</body>
+</html>

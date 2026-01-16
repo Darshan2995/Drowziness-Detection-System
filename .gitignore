@@ -1,0 +1,23 @@
+# Virtual environments
+drowsiness_env/
+venv/
+env/
+*_env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# ML models & artifacts
+*.h5
+*.pkl
+*.joblib
+
+# Data
+data/
+datasets/
+
+# OS / editor
+.vscode/
+.idea/
+.DS_Store
